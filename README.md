@@ -43,9 +43,12 @@ permitted, the check stays silent rather than guess.
 
 ## The policy
 
-`policy/opsagent-read-role-v4.yaml` is the CloudFormation template OpsAgent asks you to create.
-It is parameterised: an ExternalId issued per connection, the OpsAgent principal that may
-assume the role, and a short organisation id used in the role name.
+`policy/opsagent-read-role-v5.yaml` is the CloudFormation template OpsAgent asks you to create.
+It adds one read to version 4, `backup:ListRestoreJobs`, which lets the weekly report the last
+successful restore test. `policy/opsagent-read-role-v4.yaml` is the previous version, kept for
+reference: connections created with it keep working, and updating the stack to version 5 adds
+that read. The template is parameterised: an ExternalId issued per connection, the OpsAgent
+principal that may assume the role, and a short organisation id used in the role name.
 
 Read it before you run it. That is the point of publishing it: the allowlist is the product's
 security claim, so it should be reviewable without a sales call.
